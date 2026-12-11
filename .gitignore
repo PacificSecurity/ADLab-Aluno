@@ -1,0 +1,14 @@
+private/
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfplan
+__pycache__/
+*.pyc
+*.log
+*.zip
+*.env
+terraform.tfvars
+terraform.tfvars.json
+.DS_Store

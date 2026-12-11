@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1580 1360" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <style>
+    .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+    .marker { font-weight:700; font-size:16px; fill:#4b5567; }
+    .h { font-weight:700; font-size:30px; fill:#eef2f7; }
+    .lbl { font-weight:600; font-size:14px; letter-spacing:1.6px; fill:#8a94a6; }
+    .etitle { font-weight:700; font-size:22px; fill:#eef2f7; }
+    .green { font-weight:600; font-size:18px; fill:#45d483; }
+    .colh { font-weight:700; font-size:17px; letter-spacing:.5px; }
+    .pill { font-weight:600; font-size:15px; }
+    .num  { font-weight:700; font-size:15px; }
+    .step { font-weight:700; font-size:22px; fill:#eef2f7; }
+  </style>
+
+  <rect width="1580" height="1360" fill="#0a0e16"/>
+
+  <!-- ============ 01 ============ -->
+  <text x="40" y="52" class="mono marker">01</text>
+  <text x="78" y="54" class="h">Duas entradas → primeira identidade de domínio</text>
+
+  <!-- Entrada 1 -->
+  <rect x="40" y="84" width="700" height="150" rx="16" fill="#111826" stroke="#273246"/>
+  <rect x="40" y="97" width="5" height="124" rx="2" fill="#45d483"/>
+  <text x="68" y="136" class="mono lbl">ENTRADA 1 · AS-REP ROASTING</text>
+  <text x="68" y="180" class="etitle">Conta sem pré-autenticação Kerberos</text>
+  <text x="68" y="216" class="mono green">→ identidade de domínio (U_ASREP)</text>
+
+  <!-- Entrada 2 -->
+  <rect x="840" y="84" width="700" height="150" rx="16" fill="#111826" stroke="#273246"/>
+  <rect x="840" y="97" width="5" height="124" rx="2" fill="#45d483"/>
+  <text x="868" y="136" class="mono lbl">ENTRADA 2 · PRIVILÉGIO LOCAL</text>
+  <text x="868" y="180" class="etitle">Serviço com DACL fraca → SYSTEM → conta de serviço</text>
+  <text x="868" y="216" class="mono green">→ identidade de domínio (U_SERVICO)</text>
+
+  <line x1="40" y1="290" x2="1540" y2="290" stroke="#1b2433" stroke-width="1.5"/>
+
+  <!-- ============ 02 ============ -->
+  <text x="40" y="340" class="mono marker">02</text>
+  <text x="78" y="342" class="h">Dois caminhos até Domain Admin</text>
+
+  <!-- connector lines (behind) -->
+  <line x1="390"  y1="418" x2="390"  y2="1265" stroke="#2dd4bf" stroke-opacity="0.35" stroke-width="2"/>
+  <line x1="1190" y1="418" x2="1190" y2="1115" stroke="#f5a623" stroke-opacity="0.35" stroke-width="2"/>
+
+  <!-- column headers -->
+  <rect x="40" y="372" width="700" height="46" rx="12" fill="#0c1420" stroke="#2dd4bf" stroke-opacity="0.8"/>
+  <text x="390" y="402" text-anchor="middle" class="mono colh" fill="#2dd4bf">Caminho A: abuso de ACLs → DCSync</text>
+  <rect x="840" y="372" width="700" height="46" rx="12" fill="#0c1420" stroke="#f5a623" stroke-opacity="0.8"/>
+  <text x="1190" y="402" text-anchor="middle" class="mono colh" fill="#f5a623">Caminho B: Kerberoast → automação no DC</text>
+
+  <!-- ===== Caminho A ===== -->
+  <!-- A edge pills -->
+  <rect x="290" y="439" width="200" height="34" rx="17" fill="#0c1420" stroke="#2dd4bf" stroke-opacity="0.55"/>
+  <text x="390" y="461" text-anchor="middle" class="mono pill" fill="#2dd4bf">GenericWrite · G1</text>
+  <rect x="295" y="589" width="190" height="34" rx="17" fill="#0c1420" stroke="#2dd4bf" stroke-opacity="0.55"/>
+  <text x="390" y="611" text-anchor="middle" class="mono pill" fill="#2dd4bf">WriteOwner · G2</text>
+  <rect x="280" y="739" width="220" height="34" rx="17" fill="#0c1420" stroke="#2dd4bf" stroke-opacity="0.55"/>
+  <text x="390" y="761" text-anchor="middle" class="mono pill" fill="#2dd4bf">ForceChangePassword</text>
+  <rect x="288" y="889" width="204" height="34" rx="17" fill="#0c1420" stroke="#2dd4bf" stroke-opacity="0.55"/>
+  <text x="390" y="911" text-anchor="middle" class="mono pill" fill="#2dd4bf">lê \\DC01\suporte</text>
+  <rect x="290" y="1039" width="200" height="34" rx="17" fill="#0c1420" stroke="#2dd4bf" stroke-opacity="0.55"/>
+  <text x="390" y="1061" text-anchor="middle" class="mono pill" fill="#2dd4bf">GenericAll · G_TI</text>
+  <rect x="270" y="1189" width="240" height="34" rx="17" fill="#0c1420" stroke="#2dd4bf" stroke-opacity="0.55"/>
+  <text x="390" y="1211" text-anchor="middle" class="mono pill" fill="#2dd4bf">direitos de replicação</text>
+
+  <!-- A step boxes -->
+  <rect x="40" y="482" width="700" height="66" rx="14" fill="#121a28" stroke="#1e2838"/>
+  <rect x="40" y="495" width="5" height="40" rx="2" fill="#2dd4bf"/>
+  <text x="72" y="520" class="mono num" fill="#2dd4bf">A1</text>
+  <text x="112" y="523" class="step">Entra no grupo G1</text>
+
+  <rect x="40" y="632" width="700" height="66" rx="14" fill="#121a28" stroke="#1e2838"/>
+  <rect x="40" y="645" width="5" height="40" rx="2" fill="#2dd4bf"/>
+  <text x="72" y="670" class="mono num" fill="#2dd4bf">A2</text>
+  <text x="112" y="673" class="step">Assume G2</text>
+
+  <rect x="40" y="782" width="700" height="66" rx="14" fill="#121a28" stroke="#1e2838"/>
+  <rect x="40" y="795" width="5" height="40" rx="2" fill="#2dd4bf"/>
+  <text x="72" y="820" class="mono num" fill="#2dd4bf">A3</text>
+  <text x="112" y="823" class="step">Reseta U_ARQUIVOS</text>
+
+  <rect x="40" y="932" width="700" height="66" rx="14" fill="#121a28" stroke="#1e2838"/>
+  <rect x="40" y="945" width="5" height="40" rx="2" fill="#2dd4bf"/>
+  <text x="72" y="970" class="mono num" fill="#2dd4bf">A4</text>
+  <text x="112" y="973" class="step">Loot → U_SUPORTE</text>
+
+  <rect x="40" y="1082" width="700" height="66" rx="14" fill="#121a28" stroke="#1e2838"/>
+  <rect x="40" y="1095" width="5" height="40" rx="2" fill="#2dd4bf"/>
+  <text x="72" y="1120" class="mono num" fill="#2dd4bf">A5</text>
+  <text x="112" y="1123" class="step">Entra em G_TI</text>
+
+  <rect x="40" y="1232" width="700" height="66" rx="14" fill="#121a28" stroke="#1e2838"/>
+  <rect x="40" y="1245" width="5" height="40" rx="2" fill="#2dd4bf"/>
+  <text x="72" y="1270" class="mono num" fill="#2dd4bf">A6</text>
+  <text x="112" y="1273" class="step">DCSync → Domain Admin</text>
+
+  <!-- ===== Caminho B ===== -->
+  <!-- B edge pills -->
+  <rect x="1080" y="439" width="220" height="34" rx="17" fill="#0c1420" stroke="#f5a623" stroke-opacity="0.55"/>
+  <text x="1190" y="461" text-anchor="middle" class="mono pill" fill="#f5a623">Kerberoast + quebra</text>
+  <rect x="1055" y="589" width="270" height="34" rx="17" fill="#0c1420" stroke="#f5a623" stroke-opacity="0.55"/>
+  <text x="1190" y="611" text-anchor="middle" class="mono pill" fill="#f5a623">WriteDacl · G_AUTOMACAO</text>
+  <rect x="1080" y="739" width="220" height="34" rx="17" fill="#0c1420" stroke="#f5a623" stroke-opacity="0.55"/>
+  <text x="1190" y="761" text-anchor="middle" class="mono pill" fill="#f5a623">ForceChangePassword</text>
+  <rect x="1083" y="889" width="214" height="34" rx="17" fill="#0c1420" stroke="#f5a623" stroke-opacity="0.55"/>
+  <text x="1190" y="911" text-anchor="middle" class="mono pill" fill="#f5a623">Modify no sync.ps1</text>
+  <rect x="1058" y="1039" width="264" height="34" rx="17" fill="#0c1420" stroke="#f5a623" stroke-opacity="0.55"/>
+  <text x="1190" y="1061" text-anchor="middle" class="mono pill" fill="#f5a623">tarefa TI-Sync (30 min)</text>
+
+  <!-- B step boxes -->
+  <rect x="840" y="482" width="700" height="66" rx="14" fill="#121a28" stroke="#1e2838"/>
+  <rect x="840" y="495" width="5" height="40" rx="2" fill="#f5a623"/>
+  <text x="872" y="520" class="mono num" fill="#f5a623">B1</text>
+  <text x="912" y="523" class="step">U_SPN</text>
+
+  <rect x="840" y="632" width="700" height="66" rx="14" fill="#121a28" stroke="#1e2838"/>
+  <rect x="840" y="645" width="5" height="40" rx="2" fill="#f5a623"/>
+  <text x="872" y="670" class="mono num" fill="#f5a623">B2</text>
+  <text x="912" y="673" class="step">Entra em G_AUTOMACAO</text>
+
+  <rect x="840" y="782" width="700" height="66" rx="14" fill="#121a28" stroke="#1e2838"/>
+  <rect x="840" y="795" width="5" height="40" rx="2" fill="#f5a623"/>
+  <text x="872" y="820" class="mono num" fill="#f5a623">B3</text>
+  <text x="912" y="823" class="step">Reseta U_AUTOMACAO</text>
+
+  <rect x="840" y="932" width="700" height="66" rx="14" fill="#121a28" stroke="#1e2838"/>
+  <rect x="840" y="945" width="5" height="40" rx="2" fill="#f5a623"/>
+  <text x="872" y="970" class="mono num" fill="#f5a623">B4</text>
+  <text x="912" y="973" class="step">Altera sync.ps1</text>
+
+  <rect x="840" y="1082" width="700" height="66" rx="14" fill="#121a28" stroke="#1e2838"/>
+  <rect x="840" y="1095" width="5" height="40" rx="2" fill="#f5a623"/>
+  <text x="872" y="1120" class="mono num" fill="#f5a623">B5</text>
+  <text x="912" y="1123" class="step">Execução como Domain Admin</text>
+</svg>

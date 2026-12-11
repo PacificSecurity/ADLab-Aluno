@@ -1,0 +1,9 @@
+output "dc_private_ip" { value = local.dc_private_ip }
+output "hosts_subnet_cidr" { value = local.hosts_subnet_cidr }
+output "member_private_ip" { value = local.member_private_ip }
+output "member_public_ip" { value = azurerm_public_ip.member.ip_address }
+output "dc_vm_name" { value = azurerm_windows_virtual_machine.vm["dc"].name }
+output "member_vm_name" { value = azurerm_windows_virtual_machine.vm["member"].name }
+output "nsg_name" { value = azurerm_network_security_group.hosts.name }
+output "storage_account_name" { value = azurerm_storage_account.provisioning.name }
+output "storage_container_name" { value = azurerm_storage_container.provisioning.name }
